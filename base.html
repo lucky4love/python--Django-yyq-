@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Fake Steam</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <nav>
+        <a href="{{ url_for('home') }}">✨ Home Overview</a>
+        <a href="{{ url_for('catalog') }}">🎮 Game Catalog</a>
+        <a href="{{ url_for('add_game') }}">➕ Publish Game</a>
+    </nav>
+    <div class="container">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="flash {{ category }}">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        {% block content %}{% endblock %}
+    </div>
+
+    <footer>
+        <p><strong>Fake Steam Project</strong> | Developed by: [Yang Yanqing] | Published: June 2026 | location:Moscow</p>
+    </footer>
+</body>
+</html>

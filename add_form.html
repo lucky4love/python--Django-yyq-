@@ -1,0 +1,90 @@
+{% extends 'base.html' %}
+{% block content %}
+    <h1>Publish / Draft Game</h1>
+
+    <form id="gameForm" method="POST" action="{{ url_for('add_game') }}" enctype="multipart/form-data">
+
+        <input type="hidden" id="action_type" name="action_type" value="publish">
+
+        <label>Game Cover Image (Optional):</label>
+        <input type="file" name="cover_image" accept="image/*">
+
+        <label>Game Title:</label>
+        <input type="text" name="title" required placeholder="e.g. Cyber Quest">
+
+        <label>Developer Studio:</label>
+        <select name="developer_id" required>
+            {% for dev in developers %}
+                <option value="{{ dev.id }}">{{ dev.name }}</option>
+            {% endfor %}
+        </select>
+
+        <label>Price in USD:</label>
+        <input type="number" name="price" value="0.00" step="0.01" min="0" required>
+
+        <label>Release Date:</label>
+        <input type="date" name="release_date" required>
+
+        <label>Game Genre:</label>
+        <select name="genre" required>
+            {% for genre in genres %}
+                <option value="{{ genre.name }}">{{ genre.value }}</option>
+            {% endfor %}
+        </select>
+
+        <label>Supported Platforms:</label>
+        <div class="checkbox-group">
+            {% for platform in platforms %}
+                <label class="checkbox-label"><input type="checkbox" name="platforms" value="{{ platform.id }}"> {{ platform.name }}</label>
+            {% endfor %}
+        </div>
+
+        <label>Initial Live Players:</label>
+        <input type="number" name="initial_players" value="0" min="0" required>
+
+        <label>Multiplayer Mode:</label>
+        <div class="radio-group">
+            <label class="radio-label"><input type="radio" name="is_multiplayer" value="false" checked required> 👤 Singleplayer Only</label>
+            <label class="radio-label"><input type="radio" name="is_multiplayer" value="true" required> 🌍 Includes Multiplayer</label>
+        </div>
+
+        <div class="form-actions">
+            <button type="button" onclick="openModal()" style="flex: 2;"> Publish Setup...</button>
+            <button type="button" class="btn-secondary" onclick="submitAsDraft()" style="flex: 1;"> Quick Draft</button>
+            <a href="{{ url_for('catalog') }}" class="btn-outline" style="padding: 10px 15px; border-radius: 8px;"> Exit</a>
+        </div>
+    </form>
+
+    <div id="publishModal" class="modal-overlay">
+        <div class="modal-content">
+            <h2 style="color: var(--text-main);">Confirm Action</h2>
+            <p>Do you want to publish this game live to the store, or save it as a private draft?</p>
+            <div class="modal-buttons">
+                <button onclick="submitAsPublish()"> Publish Live</button>
+                <button class="btn-secondary" onclick="submitAsDraft()"> Save Draft</button>
+                <button class="btn-secondary" onclick="closeModal()" style="background: #ccc; color: #333;">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const modal = document.getElementById('publishModal');
+        const form = document.getElementById('gameForm');
+        const actionInput = document.getElementById('action_type');
+
+        function openModal() {
+
+            if(form.checkValidity()) { modal.style.display = 'flex'; }
+            else { form.reportValidity(); }
+        }
+        function closeModal() { modal.style.display = 'none'; }
+        function submitAsPublish() {
+            actionInput.value = 'publish';
+            form.submit();
+        }
+        function submitAsDraft() {
+            actionInput.value = 'draft';
+            form.submit();
+        }
+    </script>
+{% endblock %}

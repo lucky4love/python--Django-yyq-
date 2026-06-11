@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block content %}
+    <h1>Welcome to FAKE steam！</h1>
+    <div class="card" style="text-align: center; max-width: 600px; margin: 0 auto;">
+        <h2>Platform Activity</h2>
+        <p>Live metrics from our global database.</p>
+        <ul class="tag-list" style="justify-content: center; margin-top: 20px;">
+            <li style="font-size: 1.2rem; padding: 10px 20px;">
+                Total Games Published: <strong style="color: var(--primary-color);">{{ total_games }}</strong>
+            </li>
+            <li style="font-size: 1.2rem; padding: 10px 20px; background: #c6f6d5; color: #22543d;">
+                Active Players Online: <strong>{{ total_players }}</strong>
+            </li>
+        </ul>
+    </div>
+{% endblock %}

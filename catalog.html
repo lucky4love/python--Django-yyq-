@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% block content %}
+    <h1>Discover Games</h1>
+    <div class="grid">
+        {% for game in games %}
+        <div class="card" {% if game.is_draft %}style="opacity: 0.7; border: 2px dashed #95a5a6;"{% endif %}>
+
+            {% if game.is_draft %}
+                <span class="draft-badge">✏️ DRAFT - NOT LIVE</span>
+            {% endif %}
+
+            <div class="image-placeholder">
+                {% if game.cover_image %}
+                    <img src="{{ url_for('static', filename='uploads/' ~ game.cover_image) }}" alt="{{ game.title }} Cover">
+                {% else %}
+                    [ No Image Available ]
+                {% endif %}
+            </div>
+
+            <h3>{{ game.title }}</h3>
+            <p>Developer: {{ game.developer.name }}</p>
+            <p style="color: var(--primary-color); font-weight: bold;">${{ "%.2f"|format(game.price) }}</p>
+
+            <a href="{{ url_for('detail', id=game.id) }}" style="text-decoration: none;">
+                <button style="width: 100%;">View Store Page</button>
+            </a>
+        </div>
+        {% endfor %}
+    </div>
+{% endblock %}

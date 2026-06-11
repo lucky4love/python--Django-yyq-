@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+{% block content %}
+    <h1>{{ game.title }}</h1>
+
+    <div class="card">
+        <div class="image-placeholder" style="height: 300px;">
+            [ Insert Banner Image Here ]
+        </div>
+
+        <h2>Store Information</h2>
+        <table>
+            <tr><th>Genre (Enum)</th><td>{{ game.genre.value }}</td></tr>
+            <tr><th>Release Date</th><td>{{ game.release_date }}</td></tr>
+            <tr><th>Multiplayer</th><td>{% if game.is_multiplayer %}Yes ✅{% else %}No ❌{% endif %}</td></tr>
+            <tr><th>Current Online Players</th><td style="color: var(--success-color); font-weight: bold;">{{ game.metrics.active_players }}</td></tr>
+        </table>
+
+        <h3>Supported Platforms</h3>
+        <ul class="tag-list">
+            {% for platform in game.platforms %}
+                <li>{{ platform.name }}</li>
+            {% endfor %}
+        </ul>
+    </div>
+
+    <div class="card" style="margin-top: 20px; background: #fff3e0; border-left: 4px solid #f39c12;">
+        <h3 style="color: #e67e22; margin-top: 0;">⚙️ Admin: Update Live Heat</h3>
+        <form action="{{ url_for('update_metrics', id=game.id) }}" method="POST" style="box-shadow: none; padding: 0; background: transparent; flex-direction: row; align-items: center;">
+            <label>Set Active Players:</label>
+            <input type="number" name="active_players" value="{{ game.metrics.active_players }}" min="0" required style="width: 150px;">
+            <button type="submit" style="background: #e67e22;">Update Database</button>
+        </form>
+    </div>
+{% endblock %}
